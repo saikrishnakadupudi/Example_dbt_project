@@ -12,14 +12,17 @@ seed-paths: [seeds]
 macro-paths: [macros]
 snapshot-paths: [snapshots]
 
+## Hooks (ここに追加)
+on-run-end:
+  - "{{ on_run_end(results) }}"
+
 ## Target
 target-path: target
 clean-targets: [target, dbt_modules]
 
-## Models
 models:
   tasty_bytes:
     staging:
-      +materialized: view
-    marts:
-      +materialized: table
+      +tags: ['staging']
+      sources:
+        +tags: ['staging']
